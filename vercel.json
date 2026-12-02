@@ -1,9 +1,22 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
-  "outputDirectory": "public",
-  "functions": {
-    "api/**/*.mjs": { "maxDuration": 15 }
-  },
+  "builds": [
+    {
+      "src": "api/**/*.mjs",
+      "use": "@vercel/node",
+      "config": { "maxDuration": 15 }
+    },
+    {
+      "src": "public/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    { "src": "^/$", "dest": "/public/index.html" },
+    { "src": "^/api/(.*)$", "dest": "/api/$1.mjs" },
+    { "src": "^/(.*)$", "dest": "/public/$1" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
