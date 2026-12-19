@@ -1,42 +1,62 @@
-# Paycal — Currency, clarified
+<a href="https://paycal-two.vercel.app">
+<picture>
+  <source media="(max-width: 600px)" srcset=".github/readme/banner-mobile.svg">
+  <img src=".github/readme/banner.svg" alt="PayCal. Know the rate. Know the real cost." width="100%">
+</picture>
+</a>
 
-Paycal is a universal currency converter and smart international-payment estimator. It separates published reference FX rates from the actual fees and settlement rate a bank, card issuer or payment provider may apply.
+**The rate on Google is not what your bank will charge you.** PayCal shows the published exchange rate, then adds the tax, card fees and bank markup, so you know how much to have in your account before you pay for something abroad.
+
+### [Open PayCal](https://paycal-two.vercel.app)
+
+<img src=".github/readme/payment.png" alt="The PayCal payment planner. A 20 dollar payment shows a recommended 28,140 naira to have available, with each cost listed." width="100%">
+
+<sub>Screenshot taken on 19 December 2026 using the 18 December reference rate.</sub>
 
 ## What it does
 
-- Converts all currencies supported by the live rate provider in either direction.
-- Displays rate source, observation date and provider provenance where available.
-- Includes editable payment profiles for Raenest, Grey, Hostinger, Vercel, Claude, Cursor, Google, GitHub, OpenAI, AWS and more.
-- Models merchant tax, foreign transaction fees, FX markup/custom all-in rates, local card fees, fee taxes, reserve and upward funding rounding.
-- Calibrates a provider profile from the actual NGN debit and foreign-currency amount on a settled transaction.
-- Stores profiles locally in the browser. It does not ask for card numbers, credentials or bank logins.
+- **Converts in both directions** between every currency the live rate feed supports, and shows the source and date of the rate.
+- **Plans a payment.** Choose a service such as Raenest, Grey, Hostinger, Vercel, Claude, Cursor, Google, GitHub, OpenAI or AWS, and edit any fee.
+- **Counts every cost:** merchant tax, foreign transaction fee, exchange markup or your own all-in rate, local card fee, tax on fees, a safety allowance and rounding up.
+- **Learns from a real charge.** Enter what your bank actually took for a past payment and PayCal adjusts that service's profile.
+- **Keeps it private.** Profiles are saved in your browser. PayCal never asks for card numbers, passwords or bank logins.
 
-**Important:** service presets are editable assumptions, not official or verified fee schedules. The default FX feed is a blended reference rate, not a guaranteed Nigerian card, remittance or cash-market quote. Confirm final checkout debits with the provider.
+> **Please note:** the service presets are editable assumptions, not official or verified fee schedules. The default feed is a blended reference rate, not a guaranteed Nigerian card, remittance or cash-market quote. Confirm the final debit with your provider.
 
-## Run locally
+<img src=".github/readme/convert.png" alt="The PayCal currency converter showing 20 US dollars as 27,860.40 naira, with the rate source and date" width="100%">
 
-Requires Node.js 20+; no third-party npm dependencies are needed.
+## Run it locally
+
+You need Node.js 20 or newer. There is nothing else to install.
 
 ```bash
-npm run check
-npm test
-npm start
+npm start            # then open http://localhost:3000
 ```
 
-Open `http://localhost:3000`. On Windows, double-click `start-paycal.bat`.
+```bash
+npm run check && npm test
+```
 
-## Rate sources
+On Windows you can double-click `start-paycal.bat` instead.
 
-Frankfurter API v2 is the default public reference-rate feed. Optionally set `CURRENCYAPI_API_KEY` to try CurrencyAPI first, with Frankfurter fallback. Review the terms and subscription limits of any optional commercial feed before launch.
+## Where the rates come from
 
-## Deploy
+[Frankfurter](https://frankfurter.dev) API v2 is the default public feed. Set `CURRENCYAPI_API_KEY` to try CurrencyAPI first and fall back to Frankfurter. Check the terms and limits of any paid feed before you launch with it.
 
-- **Vercel:** import this repository; keep the project root at `./`. `vercel.json` serves `public/` and routes `/api/health` and `/api/rates` through serverless handlers in `api/`.
-- **Render / Node host:** run `npm run check && npm test`, then `npm start`.
-- **Docker:** `docker build -t paycal .` then `docker run --rm -p 3000:3000 paycal`.
+## Deploy it
 
-See `docs/METHODOLOGY.md`, `docs/RELEASE_CHECKLIST.md`, and the full `paycal/` source archive `Paycal.zip` for more detail.
+| Where | How |
+|---|---|
+| **Vercel** | Import this repository and keep the project root at `./`. `vercel.json` serves `public/` and runs `/api/health` and `/api/rates` from `api/`. |
+| **Render or any Node host** | Run `npm run check && npm test`, then `npm start`. |
+| **Docker** | `docker build -t paycal .` then `docker run --rm -p 3000:3000 paycal` |
 
-## License
+## Read more
 
-MIT — see `LICENSE`.
+- [How the estimate is calculated](docs/METHODOLOGY.md)
+- [Release checklist](docs/RELEASE_CHECKLIST.md)
+- `Paycal.zip` holds the full source archive, with its checksum in `Paycal.sha256`
+
+---
+
+MIT licensed, see [LICENSE](LICENSE). Built by [Everjoe](https://github.com/Everjoegr8) at [ERA Technologiz](https://eratechnologiz.com.ng), Lagos, Nigeria.
